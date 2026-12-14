@@ -1,5 +1,6 @@
 #include "baseline_collector.hpp"
 #include "benchmark.hpp"
+#include "double_buffer_collector.hpp"
 #include "mutex_collector.hpp"
 #include "sharded_collector.hpp"
 #include "thread_local_collector.hpp"
@@ -57,11 +58,13 @@ int main(int argc, char* argv[]) {
             quick = true;
         } else if (!selected && (argument == "baseline" || argument == "mutex" ||
                                  argument == "empty-lock" || argument == "stage1" ||
-                                 argument == "sharded" || argument == "tls")) {
+                                 argument == "sharded" || argument == "tls" ||
+                                 argument == "double-buffer")) {
             name = argument;
             selected = true;
         } else {
-            std::cerr << "usage: " << argv[0] << " [baseline|mutex|empty-lock|stage1|sharded|tls] [--quick]\n";
+            std::cerr << "usage: " << argv[0]
+                      << " [baseline|mutex|empty-lock|stage1|sharded|tls|double-buffer] [--quick]\n";
             return 1;
         }
     }
@@ -112,6 +115,12 @@ int main(int argc, char* argv[]) {
         }
         if (name == "tls") {
             ThreadLocalCollector collector;
+            if (!measure_and_print(collector, name, values, thread_count, duration, quick)) {
+                return 1;
+            }
+        }
+        if (name == "double-buffer") {
+            DoubleBufferCollector collector;
             if (!measure_and_print(collector, name, values, thread_count, duration, quick)) {
                 return 1;
             }
