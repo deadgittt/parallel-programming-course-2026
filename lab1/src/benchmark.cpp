@@ -1,6 +1,9 @@
 #include "benchmark.hpp"
 
+#include <algorithm>
+#include <array>
 #include <atomic>
+#include <iostream>
 #include <latch>
 #include <numeric>
 #include <stdexcept>
@@ -56,4 +59,26 @@ RunResult run_benchmark(MetricsCollector& collector,
     uint64_t total = std::accumulate(operations.begin(), operations.end(), uint64_t{0});
     double seconds = std::chrono::duration<double>(t1 - t0).count();
     return {total, seconds};
+}
+
+PointResult measure_point(MetricsCollector& collector,
+                          const std::vector<uint64_t>& values,
+                          std::size_t thread_count,
+                          std::chrono::milliseconds duration) {
+    RunResult warmup = run_benchmark(collector, values, thread_count, duration);
+    uint64_t total_operations = warmup.operations;
+    std::cerr << "warmup seconds=" << warmup.seconds << '\n';
+
+    std::array<double, 5> results;
+    for (std::size_t i = 0; i < results.size(); ++i) {
+        RunResult run = run_benchmark(collector, values, thread_count, duration);
+        results[i] = run.ops_per_second();
+        total_operations += run.operations;
+        std::cerr << "run=" << i + 1 << " operations=" << run.operations
+                  << " seconds=" << run.seconds
+                  << " mops=" << results[i] / 1e6 << '\n';
+    }
+
+    std::sort(results.begin(), results.end());
+    return {results[results.size() / 2], total_operations, collector.snapshot()};
 }
