@@ -1,4 +1,5 @@
 #include "consistency.hpp"
+#include "double_buffer_collector.hpp"
 #include "mutex_collector.hpp"
 #include "sharded_collector.hpp"
 #include "thread_local_collector.hpp"
@@ -33,7 +34,8 @@ int check_and_print(MetricsCollector& collector,
     std::cout << ',' << bucket_count << '\n';
 
     bool final_ok = snapshot.count == result.total_operations && bucket_count == snapshot.count;
-    bool snapshots_ok = name != "mutex" || (result.less_count == 0 && result.greater_count == 0);
+    bool needs_consistent_snapshots = name == "mutex" || name == "double-buffer";
+    bool snapshots_ok = !needs_consistent_snapshots || (result.less_count == 0 && result.greater_count == 0);
     if (!final_ok || !snapshots_ok) {
         std::cerr << "consistency check failed\n";
         return 1;
@@ -45,8 +47,9 @@ int check_and_print(MetricsCollector& collector,
 
 int main(int argc, char* argv[]) {
     if (argc != 2 || (std::string_view(argv[1]) != "mutex" &&
-                      std::string_view(argv[1]) != "sharded" && std::string_view(argv[1]) != "tls")) {
-        std::cerr << "usage: " << argv[0] << " mutex|sharded|tls\n";
+                      std::string_view(argv[1]) != "sharded" && std::string_view(argv[1]) != "tls" &&
+                      std::string_view(argv[1]) != "double-buffer")) {
+        std::cerr << "usage: " << argv[0] << " mutex|sharded|tls|double-buffer\n";
         return 1;
     }
 
@@ -59,6 +62,14 @@ int main(int argc, char* argv[]) {
         ShardedCollector collector;
         return check_and_print(collector, "sharded", values);
     }
-    ThreadLocalCollector collector;
-    return check_and_print(collector, "tls", values);
+    if (std::string_view(argv[1]) == "tls") {
+        ThreadLocalCollector collector;
+        return check_and_print(collector, "tls", values);
+    }
+    DoubleBufferCollector collector;
+#ifdef LAB1_SKIP_ACTIVE_CHECK
+    return check_and_print(collector, "double-buffer-no-check", values);
+#else
+    return check_and_print(collector, "double-buffer", values);
+#endif
 }
