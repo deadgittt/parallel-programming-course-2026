@@ -13,6 +13,8 @@ struct Snapshot {
     uint64_t p99 = 0;
 };
 
+void calculate_percentiles(Snapshot& snapshot);
+
 class MetricsCollector {
 public:
     virtual ~MetricsCollector() = default;
