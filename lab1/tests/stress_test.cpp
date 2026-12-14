@@ -1,6 +1,7 @@
 #include "consistency.hpp"
 #include "mutex_collector.hpp"
 #include "sharded_collector.hpp"
+#include "thread_local_collector.hpp"
 #include "workload.hpp"
 
 #include <iomanip>
@@ -43,8 +44,9 @@ int check_and_print(MetricsCollector& collector,
 }
 
 int main(int argc, char* argv[]) {
-    if (argc != 2 || (std::string_view(argv[1]) != "mutex" && std::string_view(argv[1]) != "sharded")) {
-        std::cerr << "usage: " << argv[0] << " mutex|sharded\n";
+    if (argc != 2 || (std::string_view(argv[1]) != "mutex" &&
+                      std::string_view(argv[1]) != "sharded" && std::string_view(argv[1]) != "tls")) {
+        std::cerr << "usage: " << argv[0] << " mutex|sharded|tls\n";
         return 1;
     }
 
@@ -53,6 +55,10 @@ int main(int argc, char* argv[]) {
         MutexCollector collector;
         return check_and_print(collector, "mutex", values);
     }
-    ShardedCollector collector;
-    return check_and_print(collector, "sharded", values);
+    if (std::string_view(argv[1]) == "sharded") {
+        ShardedCollector collector;
+        return check_and_print(collector, "sharded", values);
+    }
+    ThreadLocalCollector collector;
+    return check_and_print(collector, "tls", values);
 }
