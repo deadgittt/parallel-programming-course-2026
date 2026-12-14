@@ -2,6 +2,7 @@
 #include "benchmark.hpp"
 #include "mutex_collector.hpp"
 #include "sharded_collector.hpp"
+#include "thread_local_collector.hpp"
 #include "workload.hpp"
 
 #include <algorithm>
@@ -56,11 +57,11 @@ int main(int argc, char* argv[]) {
             quick = true;
         } else if (!selected && (argument == "baseline" || argument == "mutex" ||
                                  argument == "empty-lock" || argument == "stage1" ||
-                                 argument == "sharded")) {
+                                 argument == "sharded" || argument == "tls")) {
             name = argument;
             selected = true;
         } else {
-            std::cerr << "usage: " << argv[0] << " [baseline|mutex|empty-lock|stage1|sharded] [--quick]\n";
+            std::cerr << "usage: " << argv[0] << " [baseline|mutex|empty-lock|stage1|sharded|tls] [--quick]\n";
             return 1;
         }
     }
@@ -105,6 +106,12 @@ int main(int argc, char* argv[]) {
         }
         if (name == "sharded") {
             ShardedCollector collector;
+            if (!measure_and_print(collector, name, values, thread_count, duration, quick)) {
+                return 1;
+            }
+        }
+        if (name == "tls") {
+            ThreadLocalCollector collector;
             if (!measure_and_print(collector, name, values, thread_count, duration, quick)) {
                 return 1;
             }
