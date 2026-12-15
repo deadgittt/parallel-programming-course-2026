@@ -1,0 +1,41 @@
+mode=full values=1048576 seed=42 first_bucket_percent=35.2861
+collector=tls threads=1
+warmup seconds=5.00008
+run=1 operations=1041077785 seconds=5.00007 mops=208.213
+run=2 operations=1037739990 seconds=5.00012 mops=207.543
+run=3 operations=1040878630 seconds=5.0001 mops=208.172
+run=4 operations=1030165635 seconds=5.00011 mops=206.029
+run=5 operations=1026290004 seconds=5.0001 mops=205.254
+median_mops=207.543 snapshot_count=6218763429 total_operations=6218763429
+collector=tls threads=2
+warmup seconds=5.00007
+run=1 operations=2071366569 seconds=5.0001 mops=414.265
+run=2 operations=2072039015 seconds=5.00019 mops=414.392
+run=3 operations=2053203241 seconds=5.00017 mops=410.627
+run=4 operations=2069722905 seconds=5.00006 mops=413.939
+run=5 operations=2076929174 seconds=5.00017 mops=415.371
+median_mops=414.265 snapshot_count=12415599890 total_operations=12415599890
+collector=tls threads=4
+warmup seconds=5.00017
+run=1 operations=4116707636 seconds=5.0001 mops=823.326
+run=2 operations=4148628625 seconds=5.00007 mops=829.714
+run=3 operations=4096845405 seconds=5.00007 mops=819.357
+run=4 operations=4111797030 seconds=5.00012 mops=822.34
+run=5 operations=4114788299 seconds=5.00011 mops=822.939
+median_mops=822.939 snapshot_count=24711865940 total_operations=24711865940
+collector=tls threads=8
+warmup seconds=5.00008
+run=1 operations=6858863034 seconds=5.00007 mops=1371.75
+run=2 operations=7098971777 seconds=5.00007 mops=1419.77
+run=3 operations=6819086242 seconds=5.00012 mops=1363.79
+run=4 operations=6808677815 seconds=5.00007 mops=1361.72
+run=5 operations=6888186493 seconds=5.00007 mops=1377.62
+median_mops=1371.75 snapshot_count=41502246245 total_operations=41502246245
+collector=tls threads=16
+warmup seconds=5.00007
+run=1 operations=10119718961 seconds=5.00099 mops=2023.54
+run=2 operations=10145915757 seconds=5.00008 mops=2029.15
+run=3 operations=10093786777 seconds=5.00007 mops=2018.73
+run=4 operations=9533843812 seconds=5.00007 mops=1906.74
+run=5 operations=9902660326 seconds=5.00006 mops=1980.51
+median_mops=2018.73 snapshot_count=60065394788 total_operations=60065394788

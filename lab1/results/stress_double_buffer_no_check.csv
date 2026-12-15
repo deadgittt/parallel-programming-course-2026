@@ -1,0 +1,6 @@
+run,exit_code,collector,writers,snapshots,inconsistent_percent,less_count,greater_count,final_count,total_operations,count_difference,final_bucket_count
+1,1,double-buffer-no-check,4,10000,92.06,9206,0,2446318,2446322,-4,2446079
+2,1,double-buffer-no-check,4,10000,90.52,9052,0,1922074,1922225,-151,1921864
+3,1,double-buffer-no-check,4,10000,93.20,9320,0,2368727,2368726,1,2368213
+4,1,double-buffer-no-check,4,10000,92.22,9222,0,1874218,1874285,-67,1874197
+5,1,double-buffer-no-check,4,10000,86.69,8669,0,1763945,1763985,-40,1763906

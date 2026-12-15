@@ -1,0 +1,79 @@
+g++ (GCC) 16.2.1 20261029 (Red Hat 16.2.1-3)
+clang version 22.1.8 (Fedora 22.1.8-4.fc44)
+
+$ g++ -O2 -std=c++20 -pthread -Wall -Wextra -Wpedantic -Werror src/baseline_collector.cpp src/benchmark.cpp src/double_buffer_collector.cpp src/main.cpp src/metrics_collector.cpp src/mutex_collector.cpp src/sharded_collector.cpp src/thread_local_collector.cpp src/workload.cpp -o build/bench
+exit_code=0
+
+$ ./build/bench --quick
+collector,threads,mode,median_ops_per_second,count,sum,min,max,p50,p99
+baseline,1,quick,434036531.812,257463757,22327602759,1,1023,8,888
+mode=quick values=1048576 seed=42 first_bucket_percent=35.2861
+collector=baseline threads=1
+warmup seconds=0.100187
+run=1 operations=43721539 seconds=0.100164 mops=436.499
+run=2 operations=42008687 seconds=0.100159 mops=419.419
+run=3 operations=45186520 seconds=0.100163 mops=451.13
+run=4 operations=38376679 seconds=0.100202 mops=382.993
+run=5 operations=43444937 seconds=0.100095 mops=434.037
+median_mops=434.037 snapshot_count=257463757 total_operations=257463757
+exit_code=0
+
+$ ./build/bench double-buffer --quick
+collector,threads,mode,median_ops_per_second,count,sum,min,max,p50,p99
+double-buffer,1,quick,110069409.478,64987362,5635536051,1,1023,8,888
+double-buffer,2,quick,215766429.935,129037625,11190691696,1,1023,8,888
+double-buffer,4,quick,425354182.504,257422713,22323151509,1,1023,8,888
+double-buffer,8,quick,797471336.561,477553744,41412125729,1,1023,8,888
+double-buffer,16,quick,1334255255.334,807748201,70048519711,1,1023,8,888
+mode=quick values=1048576 seed=42 first_bucket_percent=35.2861
+collector=double-buffer threads=1
+warmup seconds=0.100165
+run=1 operations=10103812 seconds=0.10006 mops=100.977
+run=2 operations=11075283 seconds=0.100168 mops=110.567
+run=3 operations=10480133 seconds=0.100062 mops=104.737
+run=4 operations=11017490 seconds=0.100096 mops=110.069
+run=5 operations=11223684 seconds=0.100165 mops=112.052
+median_mops=110.069 snapshot_count=64987362 total_operations=64987362
+collector=double-buffer threads=2
+warmup seconds=0.10021
+run=1 operations=21195934 seconds=0.100199 mops=211.538
+run=2 operations=21752790 seconds=0.1001 mops=217.311
+run=3 operations=21226983 seconds=0.100139 mops=211.975
+run=4 operations=21839391 seconds=0.100103 mops=218.17
+run=5 operations=21589592 seconds=0.10006 mops=215.766
+median_mops=215.766 snapshot_count=129037625 total_operations=129037625
+collector=double-buffer threads=4
+warmup seconds=0.100186
+run=1 operations=41390301 seconds=0.100059 mops=413.658
+run=2 operations=43811746 seconds=0.10011 mops=437.638
+run=3 operations=42409099 seconds=0.100066 mops=423.812
+run=4 operations=42580063 seconds=0.100105 mops=425.354
+run=5 operations=42868162 seconds=0.10006 mops=428.426
+median_mops=425.354 snapshot_count=257422713 total_operations=257422713
+collector=double-buffer threads=8
+warmup seconds=0.100097
+run=1 operations=79856153 seconds=0.100064 mops=798.053
+run=2 operations=79825553 seconds=0.100098 mops=797.471
+run=3 operations=78609121 seconds=0.100154 mops=784.886
+run=4 operations=80185260 seconds=0.100219 mops=800.102
+run=5 operations=78999915 seconds=0.100191 mops=788.495
+median_mops=797.471 snapshot_count=477553744 total_operations=477553744
+collector=double-buffer threads=16
+warmup seconds=0.100257
+run=1 operations=132808484 seconds=0.100062 mops=1327.26
+run=2 operations=133504835 seconds=0.100059 mops=1334.26
+run=3 operations=130963895 seconds=0.100061 mops=1308.84
+run=4 operations=136598512 seconds=0.100062 mops=1365.14
+run=5 operations=139694323 seconds=0.10006 mops=1396.1
+median_mops=1334.26 snapshot_count=807748201 total_operations=807748201
+exit_code=0
+
+$ clang++ -fsanitize=thread -g -O1 -std=c++20 -pthread -Wall -Wextra -Wpedantic -Werror -Isrc src/baseline_collector.cpp src/benchmark.cpp src/double_buffer_collector.cpp src/metrics_collector.cpp src/mutex_collector.cpp src/sharded_collector.cpp src/thread_local_collector.cpp src/workload.cpp tests/consistency.cpp tests/stress_test.cpp -o build/stress_test_tsan
+exit_code=0
+
+$ ./build/stress_test_tsan double-buffer
+collector,writers,snapshots,inconsistent_percent,less_count,greater_count,final_count,total_operations,count_difference,final_bucket_count
+double-buffer,4,10000,0.00,0,0,1197377,1197377,0,1197377
+exit_code=0
+
+validation passed

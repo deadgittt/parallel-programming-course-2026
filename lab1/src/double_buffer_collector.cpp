@@ -51,6 +51,8 @@ void DoubleBufferCollector::record(uint64_t value) {
     int index;
     while (true) {
         index = active_.load(std::memory_order_seq_cst);
+        // ...
+        // <- читатель вклинился и сделал БУГАГА если не проверить повторно active_ == index
         state->inside.store(index, std::memory_order_seq_cst);
 #ifndef LAB1_SKIP_ACTIVE_CHECK
         // если читатель успел переключить буфер, снимаем флаг и пробуем снова
