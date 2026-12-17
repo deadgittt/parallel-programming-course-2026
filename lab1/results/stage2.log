@@ -1,0 +1,41 @@
+mode=full values=1048576 seed=42 first_bucket_percent=35.2861
+collector=sharded threads=1
+warmup seconds=5.00007
+run=1 operations=118470976 seconds=5.00022 mops=23.6932
+run=2 operations=119965896 seconds=5.00021 mops=23.9922
+run=3 operations=120069921 seconds=5.00019 mops=24.0131
+run=4 operations=120094722 seconds=5.00019 mops=24.018
+run=5 operations=119947663 seconds=5.00011 mops=23.989
+median_mops=23.9922 snapshot_count=717944488 total_operations=717944488
+collector=sharded threads=2
+warmup seconds=5.00017
+run=1 operations=37277127 seconds=5.00017 mops=7.45517
+run=2 operations=37417806 seconds=5.00006 mops=7.48347
+run=3 operations=37120909 seconds=5.0001 mops=7.42403
+run=4 operations=37301158 seconds=5.00007 mops=7.46013
+run=5 operations=36829384 seconds=5.00007 mops=7.36578
+median_mops=7.45517 snapshot_count=223246338 total_operations=223246338
+collector=sharded threads=4
+warmup seconds=5.00006
+run=1 operations=35300248 seconds=5.00016 mops=7.05982
+run=2 operations=35681910 seconds=5.00009 mops=7.13626
+run=3 operations=35380429 seconds=5.00006 mops=7.076
+run=4 operations=35824400 seconds=5.00007 mops=7.16479
+run=5 operations=35936742 seconds=5.00017 mops=7.18711
+median_mops=7.13626 snapshot_count=213413932 total_operations=213413932
+collector=sharded threads=8
+warmup seconds=5.00007
+run=1 operations=28998162 seconds=5.00007 mops=5.79956
+run=2 operations=29072560 seconds=5.0001 mops=5.81439
+run=3 operations=28937962 seconds=5.00006 mops=5.78752
+run=4 operations=28901284 seconds=5.00006 mops=5.78019
+run=5 operations=28652478 seconds=5.00006 mops=5.73042
+median_mops=5.78752 snapshot_count=173175371 total_operations=173175371
+collector=sharded threads=16
+warmup seconds=5.00006
+run=1 operations=25025657 seconds=5.00006 mops=5.00507
+run=2 operations=24719474 seconds=5.00006 mops=4.94383
+run=3 operations=25153347 seconds=5.00006 mops=5.03061
+run=4 operations=24578501 seconds=5.00011 mops=4.91559
+run=5 operations=24133937 seconds=5.00006 mops=4.82673
+median_mops=4.94383 snapshot_count=148404373 total_operations=148404373

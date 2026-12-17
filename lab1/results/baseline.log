@@ -1,0 +1,8 @@
+mode=full values=1048576 seed=42 first_bucket_percent=35.2861
+warmup seconds=5.00013
+run=1 operations=1338124373 seconds=5.00016 mops=267.616
+run=2 operations=1310883443 seconds=5.00006 mops=262.173
+run=3 operations=1327832916 seconds=5.00007 mops=265.563
+run=4 operations=1343522726 seconds=5.00006 mops=268.701
+run=5 operations=1343764434 seconds=5.00017 mops=268.744
+median_mops=267.616 count_check=ok

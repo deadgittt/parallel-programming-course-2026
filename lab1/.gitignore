@@ -1,0 +1,7 @@
+/build/
+
+# дополнительные локальные тесты не входят в сдачу
+/tests/baseline_test.cpp
+/tests/benchmark_test.cpp
+/tests/mutex_test.cpp
+/tests/sharded_test.cpp

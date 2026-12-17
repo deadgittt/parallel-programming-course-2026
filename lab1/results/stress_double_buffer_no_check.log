@@ -1,0 +1,10 @@
+run=1 exit_code=1
+consistency check failed
+run=2 exit_code=1
+consistency check failed
+run=3 exit_code=1
+consistency check failed
+run=4 exit_code=1
+consistency check failed
+run=5 exit_code=1
+consistency check failed

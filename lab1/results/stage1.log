@@ -1,0 +1,81 @@
+mode=full values=1048576 seed=42 first_bucket_percent=35.2861
+collector=empty-lock threads=1
+warmup seconds=5.00012
+run=1 operations=211557654 seconds=5.00017 mops=42.3101
+run=2 operations=211878903 seconds=5.00017 mops=42.3743
+run=3 operations=211209710 seconds=5.00018 mops=42.2404
+run=4 operations=211837199 seconds=5.00018 mops=42.3659
+run=5 operations=211269200 seconds=5.00018 mops=42.2524
+median_mops=42.3101 snapshot_count=0 total_operations=1268141089
+collector=mutex threads=1
+warmup seconds=5.00017
+run=1 operations=195246420 seconds=5.00017 mops=39.0479
+run=2 operations=203211438 seconds=5.00016 mops=40.641
+run=3 operations=194663226 seconds=5.00017 mops=38.9313
+run=4 operations=202934863 seconds=5.00016 mops=40.5856
+run=5 operations=199438868 seconds=5.0002 mops=39.8862
+median_mops=39.8862 snapshot_count=1199140930 total_operations=1199140930
+collector=empty-lock threads=2
+warmup seconds=5.00007
+run=1 operations=58406362 seconds=5.00013 mops=11.681
+run=2 operations=58217584 seconds=5.00008 mops=11.6433
+run=3 operations=60230668 seconds=5.00006 mops=12.046
+run=4 operations=57949871 seconds=5.00006 mops=11.5898
+run=5 operations=55172339 seconds=5.00014 mops=11.0342
+median_mops=11.6433 snapshot_count=0 total_operations=347412783
+collector=mutex threads=2
+warmup seconds=5.00011
+run=1 operations=32682684 seconds=5.00019 mops=6.53629
+run=2 operations=38451379 seconds=5.0001 mops=7.69012
+run=3 operations=37546436 seconds=5.00012 mops=7.50911
+run=4 operations=33686101 seconds=5.0002 mops=6.73695
+run=5 operations=37409757 seconds=5.00007 mops=7.48185
+median_mops=7.48185 snapshot_count=213960944 total_operations=213960944
+collector=empty-lock threads=4
+warmup seconds=5.00007
+run=1 operations=42878533 seconds=5.00007 mops=8.57558
+run=2 operations=42269822 seconds=5.00008 mops=8.45384
+run=3 operations=42431893 seconds=5.00011 mops=8.48619
+run=4 operations=42932291 seconds=5.00019 mops=8.58613
+run=5 operations=42807111 seconds=5.0002 mops=8.56109
+median_mops=8.56109 snapshot_count=0 total_operations=255999697
+collector=mutex threads=4
+warmup seconds=5.00008
+run=1 operations=29870045 seconds=5.00011 mops=5.97388
+run=2 operations=30294332 seconds=5.00008 mops=6.05877
+run=3 operations=30105738 seconds=5.00006 mops=6.02107
+run=4 operations=30229355 seconds=5.00006 mops=6.04579
+run=5 operations=30045884 seconds=5.00019 mops=6.00895
+median_mops=6.02107 snapshot_count=180761347 total_operations=180761347
+collector=empty-lock threads=8
+warmup seconds=5.00019
+run=1 operations=30358624 seconds=5.00011 mops=6.07159
+run=2 operations=30746528 seconds=5.00008 mops=6.14921
+run=3 operations=29399338 seconds=5.00011 mops=5.87974
+run=4 operations=30483817 seconds=5.00012 mops=6.09662
+run=5 operations=30748053 seconds=5.00007 mops=6.14952
+median_mops=6.09662 snapshot_count=0 total_operations=182739655
+collector=mutex threads=8
+warmup seconds=5.00012
+run=1 operations=20216113 seconds=5.00007 mops=4.04316
+run=2 operations=19982603 seconds=5.00012 mops=3.99643
+run=3 operations=19888792 seconds=5.00008 mops=3.9777
+run=4 operations=20005758 seconds=5.00005 mops=4.00111
+run=5 operations=19975572 seconds=5.00011 mops=3.99502
+median_mops=3.99643 snapshot_count=120012845 total_operations=120012845
+collector=empty-lock threads=16
+warmup seconds=5.00013
+run=1 operations=26264928 seconds=5.00007 mops=5.25292
+run=2 operations=26371150 seconds=5.00006 mops=5.27417
+run=3 operations=25542773 seconds=5.00012 mops=5.10844
+run=4 operations=26099171 seconds=5.00006 mops=5.21977
+run=5 operations=25779446 seconds=5.00007 mops=5.15582
+median_mops=5.21977 snapshot_count=0 total_operations=156620256
+collector=mutex threads=16
+warmup seconds=5.00007
+run=1 operations=17740015 seconds=5.00006 mops=3.54796
+run=2 operations=17951201 seconds=5.00007 mops=3.59019
+run=3 operations=17921706 seconds=5.00006 mops=3.5843
+run=4 operations=18066814 seconds=5.00007 mops=3.61331
+run=5 operations=18254641 seconds=5.00007 mops=3.65088
+median_mops=3.59019 snapshot_count=108057927 total_operations=108057927

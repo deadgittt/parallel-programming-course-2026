@@ -1,0 +1,41 @@
+mode=full values=1048576 seed=42 first_bucket_percent=35.2861
+collector=double-buffer threads=1
+warmup seconds=5.00006
+run=1 operations=528011626 seconds=5.00017 mops=105.599
+run=2 operations=564041067 seconds=5.00018 mops=112.804
+run=3 operations=563985978 seconds=5.0001 mops=112.795
+run=4 operations=564059521 seconds=5.00014 mops=112.809
+run=5 operations=561931370 seconds=5.00017 mops=112.382
+median_mops=112.795 snapshot_count=3344246822 total_operations=3344246822
+collector=double-buffer threads=2
+warmup seconds=5.00007
+run=1 operations=1089392327 seconds=5.00017 mops=217.871
+run=2 operations=1125645473 seconds=5.00018 mops=225.121
+run=3 operations=1127082513 seconds=5.00017 mops=225.409
+run=4 operations=1128467407 seconds=5.00007 mops=225.69
+run=5 operations=1125454860 seconds=5.00017 mops=225.083
+median_mops=225.121 snapshot_count=6721816670 total_operations=6721816670
+collector=double-buffer threads=4
+warmup seconds=5.00016
+run=1 operations=2257627879 seconds=5.00006 mops=451.52
+run=2 operations=2253382698 seconds=5.00017 mops=450.661
+run=3 operations=2254092633 seconds=5.00017 mops=450.803
+run=4 operations=2246859456 seconds=5.00019 mops=449.355
+run=5 operations=2248413527 seconds=5.00006 mops=449.677
+median_mops=450.661 snapshot_count=13509043412 total_operations=13509043412
+collector=double-buffer threads=8
+warmup seconds=5.00006
+run=1 operations=4036118213 seconds=5.00007 mops=807.213
+run=2 operations=4096583388 seconds=5.00006 mops=819.306
+run=3 operations=3989104567 seconds=5.00007 mops=797.81
+run=4 operations=3934871428 seconds=5.00007 mops=786.964
+run=5 operations=4069442053 seconds=5.00007 mops=813.877
+median_mops=807.213 snapshot_count=24291719143 total_operations=24291719143
+collector=double-buffer threads=16
+warmup seconds=5.00006
+run=1 operations=6098765191 seconds=5.00007 mops=1219.74
+run=2 operations=5950218875 seconds=5.00007 mops=1190.03
+run=3 operations=6068973790 seconds=5.00006 mops=1213.78
+run=4 operations=6231618859 seconds=5.00013 mops=1246.29
+run=5 operations=6151486727 seconds=5.00032 mops=1230.22
+median_mops=1219.74 snapshot_count=37258602294 total_operations=37258602294
