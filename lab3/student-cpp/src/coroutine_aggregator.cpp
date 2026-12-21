@@ -5,14 +5,33 @@
 #include <stdexcept>
 #include <thread>
 #include <utility>
+#include <vector>
 
-#include "aggregator.hpp"
+#include "stage2_common.hpp"
 
 namespace {
 
 namespace asio = boost::asio;
 
 class coroutine_aggregator : public lab3::aggregator {
+    // данные одного поиска сохраняются на всё время ожидания ответов
+    struct search_state {
+        std::shared_ptr<const lab3::search> request;
+        std::function<void(lab3::answer)> done;
+        stage2::prepared_search prepared;
+        std::vector<lab3::price_result> replies;
+        std::size_t pending;
+
+        search_state(std::shared_ptr<const lab3::search> s,
+                     std::function<void(lab3::answer)> callback)
+            : request(std::move(s)),
+              done(std::move(callback)),
+              prepared(stage2::prepare_search(*request)),
+              replies(prepared.keys.size()),
+              pending(prepared.keys.size())
+        {}
+    };
+
 public:
     explicit coroutine_aggregator(lab3::kit& kit)
         : kit_(kit),
