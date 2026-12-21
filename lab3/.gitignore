@@ -2,5 +2,12 @@ data/schedule.bin
 student-java/out/
 student-cpp/out/
 student-cpp/__pycache__/
+student-cpp/tools/__pycache__/
 results/stage1/.runner.lock
 results/stage1/*/bin/
+results/stage2/.runner.lock
+results/stage2/*/bin/
+results/stage2/*/inputs/schedule.bin
+results/stage2/*/diagnostics/inputs-double-limits/schedule.bin
+results/stage2/*/.matplotlib/
+results/stage2/runner-check*/

@@ -224,7 +224,7 @@ private:
     const std::size_t pool_size_;
     const int retries_;
     // все поля поисков и счётчики меняет только поток control_, рабочие выполняют только get
-    asio::io_context control_;
+    asio::io_context control_;  // создаётся перед work_
     asio::executor_work_guard<asio::io_context::executor_type> work_;
     asio::thread_pool pool_;
     std::deque<task> waiting_;

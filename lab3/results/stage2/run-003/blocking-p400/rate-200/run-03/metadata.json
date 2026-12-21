@@ -1,0 +1,121 @@
+{
+  "status": "complete",
+  "label": "blocking-p400",
+  "impl": "blocking",
+  "pool": 400,
+  "rate": 200,
+  "repeat": 3,
+  "started_at": "2026-12-22T00:30:30+03:00",
+  "finished_at": "2026-12-22T00:30:57+03:00",
+  "data": "/home/Atmosphere/DevTools/1_parallel/parallel-programming-course-2026/lab3/results/stage2/run-003/inputs",
+  "airlines_sha256": "8f6c8124e29db66c7ade1d644f967b271ccc8e4528c11ab8c7f0870486cb26c0",
+  "machine_start": {
+    "cpu": "13th Gen Intel(R) Core(TM) i9-13900H",
+    "cpus": 20,
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "platform": "Linux-7.3.9-200.fc44.x86_64-x86_64-with-glibc2.43",
+    "host": "fedora",
+    "governor": "performance"
+  },
+  "machine_end": {
+    "cpu": "13th Gen Intel(R) Core(TM) i9-13900H",
+    "cpus": 20,
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "platform": "Linux-7.3.9-200.fc44.x86_64-x86_64-with-glibc2.43",
+    "host": "fedora",
+    "governor": "performance"
+  },
+  "loadavg_start": [
+    1.55126953125,
+    1.11767578125,
+    1.248046875
+  ],
+  "loadavg_end": [
+    2.75244140625,
+    1.43115234375,
+    1.3486328125
+  ],
+  "metrics": {
+    "rate": 200,
+    "measured": 4000,
+    "p50_ms": 290.2,
+    "p99_ms": 290.4,
+    "max_ms": 291.2,
+    "late_pct": 0.0,
+    "partial_pct": 100.0,
+    "answered_pct": 54.29,
+    "wrong": 0,
+    "orphans": 0,
+    "limit": 0,
+    "requests_per_search": 37.0,
+    "threads": 412,
+    "rss_mb": 254,
+    "result": "fails"
+  },
+  "observation": {
+    "window_seconds": 19.737686282998766,
+    "anchor_uncertainty_ms": 49.913686991203576,
+    "mean_in_flight": 398.60789936248716,
+    "observed_peak_in_flight": 400,
+    "price_rate": 7394.635719066927,
+    "mean_remote_ms": 53.90500823924082,
+    "process_cpu_seconds": 14.914767000000069,
+    "process_wall_seconds": 26.601384548004717,
+    "cpu_cores_average": 0.5606763427326483,
+    "warmup_orphans": 0,
+    "coordinator_cores": 0.06098744848813796
+  },
+  "failure_reasons": [
+    "answered=54.29% < 98%"
+  ],
+  "files": {
+    "stdout.txt": "b900a1318a147d9f28a065d90ea8395c2383d5c41ef53bca2daed5ccae9debbe",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "command.json": "55ea73cf8e82dde85232afd7c0e9ae8e8437eb6d8b8f200c4c556cdfd499aa10",
+    "mock-stats.json": "82b54638ac5e334517f1e9b85cb16a701d069e4b43b1b4bac2179fde0c8bdf49",
+    "observations.jsonl": "de541727f8d24c16c49fb74ac8693af08e254fbc7bae2af70372e3991dc8ffe8",
+    "thread-cpu.csv": "416141e4408d8b89353bda7d21288ef24bfbfeaf3e8a3bd71da60e2941a1d2b9"
+  }
+}

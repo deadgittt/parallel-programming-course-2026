@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "checked_at": "2026-12-22T00:38:04+03:00",
+  "configurations": 3,
+  "points": 13,
+  "runs": 39,
+  "diagnostic_runs": 3,
+  "common_start_holds": true,
+  "all_measured_answers_checked_by_harness": true,
+  "wrong": 0,
+  "orphans": 0,
+  "limit": 0,
+  "first_fail": {
+    "blocking-p200": 100,
+    "blocking-p400": 200,
+    "coro": 400
+  },
+  "warmup_orphans": 0,
+  "plots": [
+    "plots/p99.png",
+    "plots/answered.png",
+    "plots/blocking-pools.png",
+    "plots/capacity.png"
+  ],
+  "source_and_input_hashes_verified": true
+}

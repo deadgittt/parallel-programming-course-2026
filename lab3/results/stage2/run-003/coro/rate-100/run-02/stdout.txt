@@ -1,0 +1,3 @@
+impl coro, 5000 search templates, deadline 300 ms, 20 s + 5 s warm-up per rate, options {retries=2}
+   rate       n    p50ms    p99ms    maxms  late% partial% answered%  wrong  orphans  LIMIT  req/srch  threads   rssMB
+    100    2000    222.5    290.6    290.8   0.00    20.75     99.25      0        0      0      37.4       12     251   HOLDS
