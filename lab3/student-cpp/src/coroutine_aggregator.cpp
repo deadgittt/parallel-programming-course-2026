@@ -1,4 +1,5 @@
-// каркас версии на корутинах, выполнение запросов добавим следующим шагом
+// промежуточная версия на корутинах: дедлайн и отмену добавим следующим шагом
+#include <algorithm>
 #include <deque>
 #include <exception>
 #include <functional>
@@ -58,7 +59,7 @@ public:
     }
 
     ~coroutine_aggregator() override {
-        // активных операций пока нет, просто закончиваем работу координатора
+        // после снятия защиты координатор завершится, когда обработает оставшуюся работу
         work_.reset();
         coordinator_.join();
     }
@@ -71,10 +72,56 @@ public:
             for (std::size_t k = 0; k < state->prepared.keys.size(); ++k) {
                 waiting_.push_back({state, k});
             }
+            if (state->pending == 0) {
+                finish(state);
+            }
+            dispatch();
         });
     }
 
 private:
+    void dispatch() {
+        while (true) {
+            const auto next = std::find_if(waiting_.begin(), waiting_.end(), [this](const task& job) {
+                const auto& airline = job.state->prepared.keys[job.key_index].airline;
+                return in_flight_.at(airline) < kit_.limit(airline);
+            });
+            if (next == waiting_.end()) {
+                break;
+            }
+
+            const auto job = *next;
+            waiting_.erase(next);
+            const auto& key = job.state->prepared.keys[job.key_index];
+            // резервируем место до запуска корутины
+            ++in_flight_.at(key.airline);
+            // запускаем нашу неблокирующую поток корутину с коллбеком accept_reply
+            start_request(key, job.state->request->id, [this, job](lab3::price_result reply) {
+                accept_reply(job, std::move(reply));
+            });
+            // ответа не дожидаемся продолжаем выдавать задачи
+        }
+    }
+
+    void accept_reply(const task& job, lab3::price_result reply) {
+        const auto& state = job.state;
+        --in_flight_.at(state->prepared.keys[job.key_index].airline);
+        state->replies[job.key_index] = std::move(reply);
+        --state->pending;
+        if (state->pending == 0) {
+            finish(state);
+        }
+        // освободившееся место может использовать задача любого поиска
+        dispatch();
+    }
+
+    void finish(const std::shared_ptr<search_state>& state) {
+        auto answer = stage2::build_answer(*state->request, state->prepared, state->replies);
+        searches_.erase(state->request->id);
+        auto done = std::move(state->done);
+        done(std::move(answer));
+    }
+
     void start_request(lab3::price_key key, uint64_t search_id,
                        std::function<void(lab3::price_result)> on_reply) {
         asio::co_spawn(
