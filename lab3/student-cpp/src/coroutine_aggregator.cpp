@@ -1,6 +1,10 @@
 // каркас версии на корутинах, выполнение запросов добавим следующим шагом
+#include <exception>
+#include <functional>
+#include <iostream>
 #include <stdexcept>
 #include <thread>
+#include <utility>
 
 #include "aggregator.hpp"
 
@@ -30,6 +34,28 @@ public:
     }
 
 private:
+    void start_request(lab3::price_key key, uint64_t search_id,
+                       std::function<void(lab3::price_result)> on_reply) {
+        asio::co_spawn(
+            control_,
+            request_price(std::move(key), search_id),
+            [on_reply = std::move(on_reply)](
+                std::exception_ptr error,
+                lab3::price_result reply
+            ) mutable {
+                if (error) {
+                    try {
+                        std::rethrow_exception(error);
+                    } catch (const std::exception& exception) {
+                        std::cerr << "coroutine request: " << exception.what() << '\n';
+                    }
+                    reply = {};
+                }
+                // даже при исключении вызывающий код должен узнать о завершении попытки
+                on_reply(std::move(reply));
+            });
+    }
+
     // ключ передаём по значению, чтобы он сохранился на время ожидания
     asio::awaitable<lab3::price_result>
     request_price(
