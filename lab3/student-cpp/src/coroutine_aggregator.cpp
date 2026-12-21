@@ -1,4 +1,4 @@
-// версия на корутинах: повторные попытки добавим следующим шагом
+// версия на корутинах: ./run.sh --impl coro --rate 25
 #include <algorithm>
 #include <chrono>
 #include <deque>
@@ -51,13 +51,18 @@ class coroutine_aggregator : public lab3::aggregator {
     struct task {
         std::shared_ptr<search_state> state;
         std::size_t key_index;
+        int attempt = 0;
     };
 
 public:
     explicit coroutine_aggregator(lab3::kit& kit)
         : kit_(kit),
+        retries_(kit.int_option("retries", 2)),
         work_(asio::make_work_guard(control_)) 
     {
+        if (retries_ < 0) {
+            throw std::invalid_argument("retries must be nonnegative");
+        }
         for (const auto& [airline, limit] : kit_.limits) {
             if (limit <= 0) {
                 throw std::invalid_argument("airline limit must be positive");
@@ -141,10 +146,17 @@ private:
         const auto& state = job.state;
         state->cancellations[job.key_index].reset();
         --in_flight_.at(state->prepared.keys[job.key_index].airline);
-        state->replies[job.key_index] = std::move(reply);
-        --state->pending;
-        if (state->pending == 0) {
-            finish(state);
+
+        if (reply.k == lab3::price_result::kind::err && job.attempt < retries_ && !state->closing
+            && lab3::clock::now() < state->stop_at) {
+            // ключ ещё не завершён, повторная попытка снова пройдёт через лимиты
+            waiting_.push_back({state, job.key_index, job.attempt + 1});
+        } else {
+            state->replies[job.key_index] = std::move(reply);
+            --state->pending;
+            if (state->pending == 0) {
+                finish(state);
+            }
         }
         // освободившееся место может использовать задача любого поиска
         dispatch();
@@ -234,6 +246,7 @@ private:
 
     // пула работников для асинхронщины вроде не надо (будут корутины)
     lab3::kit& kit_;
+    const int retries_;
     asio::io_context control_;
     asio::executor_work_guard<asio::io_context::executor_type> work_;
     std::deque<task> waiting_;
