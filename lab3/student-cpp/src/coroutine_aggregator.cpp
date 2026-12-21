@@ -1,9 +1,12 @@
 // каркас версии на корутинах, выполнение запросов добавим следующим шагом
+#include <deque>
 #include <exception>
 #include <functional>
 #include <iostream>
+#include <map>
 #include <stdexcept>
 #include <thread>
+#include <unordered_map>
 #include <utility>
 #include <vector>
 
@@ -32,11 +35,23 @@ class coroutine_aggregator : public lab3::aggregator {
         {}
     };
 
+    // одна задача запрашивает цены по одному ключу конкретного поиска
+    struct task {
+        std::shared_ptr<search_state> state;
+        std::size_t key_index;
+    };
+
 public:
     explicit coroutine_aggregator(lab3::kit& kit)
         : kit_(kit),
         work_(asio::make_work_guard(control_)) 
     {
+        for (const auto& [airline, limit] : kit_.limits) {
+            if (limit <= 0) {
+                throw std::invalid_argument("airline limit must be positive");
+            }
+            in_flight_[airline] = 0;
+        }
         coordinator_ = std::jthread([this] {
             control_.run();
         });
@@ -49,7 +64,14 @@ public:
     }
 
     void search(std::shared_ptr<const lab3::search> s, std::function<void(lab3::answer)> done) override {
-        // не сделано пока
+        // поток стенда передаёт подготовку поиска координатору
+        asio::post(control_, [this, s = std::move(s), done = std::move(done)]() mutable {
+            auto state = std::make_shared<search_state>(std::move(s), std::move(done));
+            searches_.emplace(state->request->id, state);
+            for (std::size_t k = 0; k < state->prepared.keys.size(); ++k) {
+                waiting_.push_back({state, k});
+            }
+        });
     }
 
 private:
@@ -89,6 +111,10 @@ private:
     lab3::kit& kit_;
     asio::io_context control_;
     asio::executor_work_guard<asio::io_context::executor_type> work_;
+    std::deque<task> waiting_;
+    // активные запросы к каждой авиакомпании суммарно по всем поискам
+    std::map<std::string, int> in_flight_;
+    std::unordered_map<uint64_t, std::shared_ptr<search_state>> searches_;
     std::jthread coordinator_;
 };
 
