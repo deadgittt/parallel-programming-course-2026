@@ -50,7 +50,7 @@ private:
 // Случайный поток: enabled[rnd() % enabled.size()], rnd — std::mt19937(seed).
 struct RandomPick : Strategy {
     explicit RandomPick(uint32_t seed) : rnd_(seed) {}
-    
+
     int pick(const std::vector<int>& enabled, int) override {
         return enabled[rnd_() % enabled.size()];
     }
@@ -62,12 +62,22 @@ private:
 // Stateless DFS по дереву выборов: каждый прогон с нуля, повторяет префикс прошлого и берёт следующий вариант.
 // bound — максимум вытеснений (этап 5); для dfs runner передаёт INT_MAX.
 struct Dfs : Strategy {
-    explicit Dfs(int) {}
-    // Подготовиться к новому прогону (позиция в пути, счётчик вытеснений).
-    void begin_run() override {}
+    explicit Dfs(int bound) : bound_(bound) {}
+    // начинаем читать сохранённый путь с первого решения
+    void begin_run() override { position_ = 0; }
     int pick(const std::vector<int>&, int) override { throw std::logic_error("TODO этап 4: Dfs::pick"); }
     // Выбрать следующий путь; false — дерево обойдено.
     bool end_run() override { throw std::logic_error("TODO этап 4: Dfs::end_run"); }
+
+private:
+    struct node {
+        std::vector<int> options; // какие потоки были доступны в момент выбора
+        std::size_t choice = 0; // индекс выбранного варианта среди options
+    };
+
+    int bound_;
+    std::vector<node> path_;
+    std::size_t position_ = 0;  // текущая позиция в path_
 };
 
 }  // namespace sched
