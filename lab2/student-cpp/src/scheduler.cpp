@@ -69,7 +69,19 @@ void Scheduler::run(Strategy& strategy) {
             }
             if (enabled.empty()) {
                 if (alive != 0) {
-                    throw std::logic_error("TODO этап 2: deadlock detection");
+                    deadlock = "held={";
+                    bool first = true;
+                    for (auto* mutex : mutexes_) {
+                        if (mutex->owner_ == -1) {
+                            continue;
+                        }
+                        if (!first) {
+                            deadlock += ", ";
+                        }
+                        first = false;
+                        deadlock += mutex->name + ":" + static_cast<char>('A' + mutex->owner_);
+                    }
+                    deadlock += "}";
                 }
                 break;
             }
