@@ -65,7 +65,15 @@ struct Dfs : Strategy {
     explicit Dfs(int bound) : bound_(bound) {}
     // начинаем читать сохранённый путь с первого решения
     void begin_run() override { position_ = 0; }
-    int pick(const std::vector<int>&, int) override { throw std::logic_error("TODO этап 4: Dfs::pick"); }
+    int pick(const std::vector<int>& enabled, int) override {
+        if (position_ == path_.size()) {
+            path_.push_back(node{enabled, 0});
+        }
+        auto& current = path_[position_];
+        int picked = current.options[current.choice];
+        ++position_;
+        return picked;
+    }
     // Выбрать следующий путь; false — дерево обойдено.
     bool end_run() override { throw std::logic_error("TODO этап 4: Dfs::end_run"); }
 
