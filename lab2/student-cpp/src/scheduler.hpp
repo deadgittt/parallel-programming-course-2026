@@ -3,6 +3,8 @@
 // Этап 2: обнаружение deadlock в главном цикле и корректное завершение застрявших потоков.
 // Внутреннее устройство (поля, семафоры, вспомогательные функции для shared и sched_mutex) придумываете сами.
 #include <functional>
+#include <exception>
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -20,8 +22,14 @@ private:
         std::thread worker;
         std::binary_semaphore permit{0};
         bool finished = false;
+        std::exception_ptr error;
     };
-    std::vector<int>& enabled;
+    std::vector<std::unique_ptr<thread_state>> threads_;
+    std::binary_semaphore returned_{0};
+    std::string trace_;
+    bool stopped_ = false;
+
+    void stop_and_join();
 
 public:
     Scheduler();
