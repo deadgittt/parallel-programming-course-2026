@@ -65,6 +65,9 @@ void Scheduler::run(Strategy& strategy) {
                 if (state.waiting_on != nullptr && state.waiting_on->owner_ != -1) {
                     continue;
                 }
+                if (state.condition && !state.condition()) {
+                    continue;
+                }
                 enabled.push_back(i);
             }
             if (enabled.empty()) {
@@ -166,8 +169,17 @@ void point() {
     scheduler.record("window");
 }
 
-void await(std::function<bool()>) {
-    throw std::logic_error("TODO этап 1: sched::await");
+void await(std::function<bool()> cond) {
+    auto& scheduler = Scheduler::current();
+    auto& state = *scheduler.threads_[Scheduler::current_thread_];
+    if (state.touched || !cond()) {
+        state.touched = false;
+        state.condition = std::move(cond);
+        scheduler.yield_to_sched(); // уйти в ожидание выполнения условия cond
+        state.condition = nullptr; // сбросить cond когда нас выпустят из чистилища
+    }
+    scheduler.mark_touched();
+    scheduler.record("await done");
 }
 
 }  // namespace sched

@@ -20,6 +20,7 @@ class sched_mutex;
 class Scheduler {
 private:
     friend class sched_mutex;
+    friend void await(std::function<bool()> cond);
 
     struct thread_state {
         std::function<void()> body;
@@ -28,6 +29,7 @@ private:
         bool finished = false;
         bool touched = true;
         sched_mutex* waiting_on = nullptr;
+        std::function<bool()> condition;
         std::exception_ptr error;
     };
     std::vector<std::unique_ptr<thread_state>> threads_;
