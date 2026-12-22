@@ -15,17 +15,23 @@
 
 namespace sched {
 
+class sched_mutex;
+
 class Scheduler {
 private:
+    friend class sched_mutex;
+
     struct thread_state {
         std::function<void()> body;
         std::thread worker;
         std::binary_semaphore permit{0};
         bool finished = false;
         bool touched = true;
+        sched_mutex* waiting_on = nullptr;
         std::exception_ptr error;
     };
     std::vector<std::unique_ptr<thread_state>> threads_;
+    std::vector<sched_mutex*> mutexes_;
     std::binary_semaphore returned_{0};
     std::string trace_;
     bool stopped_ = false;

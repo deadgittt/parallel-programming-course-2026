@@ -1,5 +1,6 @@
 // этап 1–2: планировщик, передача хода и завершение рабочих потоков
 #include "scheduler.hpp"
+#include "sched_mutex.hpp"
 
 #include <algorithm>
 #include <stdexcept>
@@ -54,12 +55,22 @@ void Scheduler::run(Strategy& strategy) {
         int last = -1;
         while (true) {
             std::vector<int> enabled;
+            int alive = 0;
             for (int i = 0; i < static_cast<int>(threads_.size()); ++i) {
-                if (!threads_[i]->finished) {
-                    enabled.push_back(i);
+                auto& state = *threads_[i];
+                if (state.finished) {
+                    continue;
                 }
+                ++alive;
+                if (state.waiting_on != nullptr && state.waiting_on->owner_ != -1) {
+                    continue;
+                }
+                enabled.push_back(i);
             }
             if (enabled.empty()) {
+                if (alive != 0) {
+                    throw std::logic_error("TODO этап 2: deadlock detection");
+                }
                 break;
             }
 
