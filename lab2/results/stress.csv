@@ -1,0 +1,10 @@
+version,window,repeat,runs,overdrafts,percent
+V1,none,1,10000,7302,73.02
+V1,none,2,10000,6452,64.52
+V1,none,3,10000,7036,70.36
+V1,yield,1,10000,9735,97.35
+V1,yield,2,10000,9917,99.17
+V1,yield,3,10000,9937,99.37
+V2,none,1,10000,0,0.0
+V2,none,2,10000,0,0.0
+V2,none,3,10000,0,0.0

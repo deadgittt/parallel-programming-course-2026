@@ -1,0 +1,24 @@
+{
+  "assignment_prefix_preserved": true,
+  "program_sources_unchanged": true,
+  "required_table_rows": 30,
+  "csv_rows": {
+    "bounded.csv": 5,
+    "collector.csv": 4,
+    "collector_growth.csv": 7,
+    "dfs.csv": 4,
+    "ministress.csv": 8,
+    "random.csv": 1,
+    "stress.csv": 9
+  },
+  "local_links_checked": 42,
+  "plots": {
+    "png": 4,
+    "svg": 4,
+    "visually_reviewed": true
+  },
+  "control_commands": 4,
+  "tsan_commands": 7,
+  "tsan_warnings": 0,
+  "collector_2x1_full_dfs_executed": false
+}

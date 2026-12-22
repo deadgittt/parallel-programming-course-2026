@@ -1,0 +1,26 @@
+./build/stress 10000 none v1 (run 1)
+stress V1, window=none: 10000 runs, 7302 overdrafts (73.02%)
+
+./build/stress 10000 none v1 (run 2)
+stress V1, window=none: 10000 runs, 6452 overdrafts (64.52%)
+
+./build/stress 10000 none v1 (run 3)
+stress V1, window=none: 10000 runs, 7036 overdrafts (70.36%)
+
+./build/stress 10000 yield v1 (run 1)
+stress V1, window=yield: 10000 runs, 9735 overdrafts (97.35%)
+
+./build/stress 10000 yield v1 (run 2)
+stress V1, window=yield: 10000 runs, 9917 overdrafts (99.17%)
+
+./build/stress 10000 yield v1 (run 3)
+stress V1, window=yield: 10000 runs, 9937 overdrafts (99.37%)
+
+./build/stress 10000 none v2 (run 1)
+stress V2, window=none: 10000 runs, 0 overdrafts (0.00%)
+
+./build/stress 10000 none v2 (run 2)
+stress V2, window=none: 10000 runs, 0 overdrafts (0.00%)
+
+./build/stress 10000 none v2 (run 3)
+stress V2, window=none: 10000 runs, 0 overdrafts (0.00%)
