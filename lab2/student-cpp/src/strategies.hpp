@@ -64,13 +64,29 @@ private:
 struct Dfs : Strategy {
     explicit Dfs(int bound) : bound_(bound) {}
     // начинаем читать сохранённый путь с первого решения
-    void begin_run() override { position_ = 0; }
-    int pick(const std::vector<int>& enabled, int) override {
+    void begin_run() override {
+        position_ = 0;
+        preemptions_ = 0;
+    }
+
+    int pick(const std::vector<int>& enabled, int last) override {
+        bool last_enabled = std::find(enabled.begin(), enabled.end(), last) != enabled.end();
         if (position_ == path_.size()) {
-            path_.push_back(node{enabled, 0});
+            node next;
+            for (int candidate : enabled) {
+                if (last_enabled && candidate != last && preemptions_ >= bound_) {
+                    // пропускаем кандидатов которые потребуют вытеснений, которых уже не осталось
+                    continue;
+                }
+                next.options.push_back(candidate);
+            }
+            path_.push_back(std::move(next));
         }
         auto& current = path_[position_];
         int picked = current.options[current.choice];
+        if (last_enabled && picked != last) {
+            ++preemptions_; // произошло вытеснение так как выбранный != крайнему
+        }
         ++position_;
         return picked;
     }
@@ -95,6 +111,7 @@ private:
     };
 
     int bound_;
+    int preemptions_ = 0;
     std::vector<node> path_;
     std::size_t position_ = 0;  // текущая позиция в path_
 };
