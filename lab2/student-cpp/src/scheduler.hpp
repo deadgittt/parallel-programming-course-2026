@@ -22,6 +22,7 @@ private:
         std::thread worker;
         std::binary_semaphore permit{0};
         bool finished = false;
+        bool touched = true;
         std::exception_ptr error;
     };
     std::vector<std::unique_ptr<thread_state>> threads_;
@@ -29,7 +30,11 @@ private:
     std::string trace_;
     bool stopped_ = false;
 
+    static thread_local Scheduler* current_scheduler_;
+    static thread_local int current_thread_;
+
     void stop_and_join();
+    void yield_to_sched();
 
 public:
     Scheduler();
@@ -40,6 +45,13 @@ public:
     void run(Strategy& strategy);
     // Трасса прогона: буквы потоков, выбранных во всех решениях подряд, например "AAAABB".
     std::string trace_string() const;
+
+    // доступ к планировщику из выполняющейся задачи
+    static Scheduler& current();
+    // пауза перед операцией, если после предыдущей паузы было общее действие
+    void pause();
+    void mark_touched();
+    void record(const std::string& operation);
 
     // Если true, каждая операция с общими данными добавляет строку в log. Выставляет runner.
     bool logging = false;

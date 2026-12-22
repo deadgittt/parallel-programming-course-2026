@@ -7,6 +7,13 @@
 
 namespace sched {
 
+namespace {
+struct run_stopped {};
+}
+
+thread_local Scheduler* Scheduler::current_scheduler_ = nullptr;
+thread_local int Scheduler::current_thread_ = -1;
+
 Scheduler::Scheduler() {}
 
 Scheduler::~Scheduler() {
@@ -21,20 +28,27 @@ void Scheduler::spawn(std::function<void()> body) {
 
 void Scheduler::run(Strategy& strategy) {
     try {
-        for (auto& state : threads_) {
-            state->worker = std::thread([this, state = state.get()] {
-                // сначала ждём первого разрешения от планировщика
-                state->permit.acquire();
+        for (int i = 0; i < static_cast<int>(threads_.size()); ++i) {
+            auto* state = threads_[i].get();
+            state->worker = std::thread([this, state, i] {
+                current_scheduler_ = this;
+                current_thread_ = i;
                 try {
-                    if (!stopped_) {
-                        state->body();
-                    }
+                    state->body();
+                } catch (const run_stopped&) {
                 } catch (...) {
                     state->error = std::current_exception();
                 }
                 state->finished = true;
+                current_scheduler_ = nullptr;
+                current_thread_ = -1;
                 returned_.release();
             });
+            // доводим каждый поток до первой паузы или завершения
+            returned_.acquire();
+            if (state->error) {
+                std::rethrow_exception(state->error);
+            }
         }
 
         int last = -1;
@@ -81,7 +95,7 @@ void Scheduler::stop_and_join() {
             continue;
         }
         if (!state->finished) {
-            // будим ещё не запущенную задачу для выхода без выполнения body
+            // будим поток для выхода из паузы и завершения задачи
             state->permit.release();
             returned_.acquire();
         }
@@ -89,8 +103,44 @@ void Scheduler::stop_and_join() {
     }
 }
 
+Scheduler& Scheduler::current() {
+    if (current_scheduler_ == nullptr) {
+        throw std::logic_error("scheduler operation outside a worker");
+    }
+    return *current_scheduler_;
+}
+
+void Scheduler::yield_to_sched() {
+    auto& state = *threads_[current_thread_];
+    returned_.release();    // поток работяга отдал ход (например A)
+    state.permit.acquire();     // A ждёт разрешения продолжать
+    if (stopped_) {
+        throw run_stopped{};
+    }
+}
+
+void Scheduler::pause() {
+    auto& state = *threads_[current_thread_];
+    if (state.touched) {    // при первом чтении условие выполняется (останавливаемся перед первым обращением)
+        state.touched = false; // сбрасываем флаг
+        yield_to_sched();   // передаём управление
+    }
+}
+
+void Scheduler::mark_touched() {
+    threads_[current_thread_]->touched = true;
+}
+
+void Scheduler::record(const std::string& operation) {
+    if (logging && !stopped_) {
+        log.push_back(std::string(1, 'A' + current_thread_) + "  " + operation);
+    }
+}
+
 void point() {
-    throw std::logic_error("TODO этап 1: sched::point");
+    auto& scheduler = Scheduler::current();
+    scheduler.mark_touched();
+    scheduler.record("window");
 }
 
 void await(std::function<bool()>) {
