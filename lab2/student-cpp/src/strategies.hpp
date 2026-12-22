@@ -75,7 +75,18 @@ struct Dfs : Strategy {
         return picked;
     }
     // Выбрать следующий путь; false — дерево обойдено.
-    bool end_run() override { throw std::logic_error("TODO этап 4: Dfs::end_run"); }
+    bool end_run() override {
+        path_.resize(position_);
+        while (!path_.empty()) {
+            auto& current = path_.back();
+            if (current.choice + 1 < current.options.size()) {
+                ++current.choice;
+                return true;
+            }
+            path_.pop_back();
+        }
+        return false;
+    }
 
 private:
     struct node {
