@@ -1,0 +1,34 @@
+{
+  "mock": [
+    "/home/Atmosphere/DevTools/1_parallel/parallel-programming-course-2026/lab3/results/stage2/run-003/bin/mock",
+    "--schedule",
+    "/home/Atmosphere/DevTools/1_parallel/parallel-programming-course-2026/lab3/results/stage2/run-003/inputs/schedule.bin",
+    "--airlines",
+    "/home/Atmosphere/DevTools/1_parallel/parallel-programming-course-2026/lab3/results/stage2/run-003/inputs/airlines.conf",
+    "--port",
+    "53973",
+    "--threads",
+    "5"
+  ],
+  "harness": [
+    "/home/Atmosphere/DevTools/1_parallel/parallel-programming-course-2026/lab3/results/stage2/run-003/bin/harness",
+    "--data",
+    "/home/Atmosphere/DevTools/1_parallel/parallel-programming-course-2026/lab3/results/stage2/run-003/inputs",
+    "--impl",
+    "blocking",
+    "--rate",
+    "50",
+    "--seconds",
+    "20",
+    "--warmup",
+    "5",
+    "--connections",
+    "8",
+    "--port",
+    "53973",
+    "--opt",
+    "retries=2",
+    "--opt",
+    "pool=400"
+  ]
+}

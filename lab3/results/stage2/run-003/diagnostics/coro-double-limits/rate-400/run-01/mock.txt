@@ -1,0 +1,1 @@
+mock: 9600000 flights, 40 airlines, indexed in 638 ms, listening on 127.0.0.1:54353

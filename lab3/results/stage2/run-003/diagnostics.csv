@@ -1,0 +1,4 @@
+configuration,repeat,rate,measured,p50_ms,p99_ms,max_ms,late_pct,partial_pct,answered_pct,wrong,orphans,limit,requests_per_search,threads,rss_mb,result
+coro-double-limits,1,400,8000,225.5,290.3,293.2,0.0,21.01,99.26,0,0,0,37.4,12,281,HOLDS
+coro-double-limits,2,400,8000,224.6,290.3,290.8,0.0,21.35,99.24,0,0,0,37.4,12,281,HOLDS
+coro-double-limits,3,400,8000,225.8,290.4,291.0,0.0,21.69,99.22,0,0,0,37.4,12,282,HOLDS

@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "points": 13,
+  "native_runs": 39,
+  "diagnostic_runs": 3,
+  "figures": 4,
+  "raw_output_matches_csv": true,
+  "medians_and_ranges_recomputed": true,
+  "little_law_recomputed": true,
+  "observations_recomputed": true,
+  "source_and_input_hashes_verified": true,
+  "plot_data_and_hashes_verified": true,
+  "common_start_and_first_fails_verified": true
+}

@@ -7,7 +7,10 @@ set -euo pipefail
 cd "$(dirname "$0")"
 CXX=${CXX:-g++}
 FLAGS=(-O2 -std=c++20 -pthread -Wall -Wno-unused-parameter -Wno-unused-private-field)
-KIT_SRC=(src/harness.cpp src/kit.cpp src/schedule.cpp src/airline_client.cpp src/student_aggregator.cpp)
+KIT_SRC=(
+  src/harness.cpp src/kit.cpp src/schedule.cpp src/airline_client.cpp
+  src/student_aggregator.cpp src/coroutine_aggregator.cpp
+)
 
 srcs=("${KIT_SRC[@]}")
 incs=()

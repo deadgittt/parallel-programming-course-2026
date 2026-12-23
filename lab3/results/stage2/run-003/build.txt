@@ -1,0 +1,1 @@
+built /home/Atmosphere/DevTools/1_parallel/parallel-programming-course-2026/lab3/student-cpp/out/harness
