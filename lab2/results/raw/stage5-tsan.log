@@ -1,0 +1,19 @@
+TSan: withdraw-v1 bounded 0; exit=0
+explored 2 schedules, 0 fail  (0.00 s)
+
+TSan: withdraw-v1 bounded 1; exit=0
+explored 4 schedules, 2 fail  (0.01 s)
+first failing: AABBBBAA -> OVERDRAFT balance=-100 results=true,true
+
+TSan: withdraw-v1 bounded 2; exit=0
+explored 6 schedules, 4 fail  (0.01 s)
+first failing: AABBAABB -> OVERDRAFT balance=-100 results=true,true
+
+TSan: transfer bounded 0; exit=0
+explored 2 schedules, 0 fail  (0.00 s)
+
+TSan: transfer bounded 1; exit=0
+explored 6 schedules, 2 fail  (0.01 s)
+first failing: AB -> DEADLOCK held={a:A, b:B}
+
+stage 5 TSan: 0 warnings

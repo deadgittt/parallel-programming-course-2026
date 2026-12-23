@@ -1,0 +1,15 @@
+random: 1000 seeds, 498 fail (49.8%)
+first failing seed 0: AABBBBAA -> OVERDRAFT balance=-100 results=true,true
+replay AABBBBAA: same failure 10/10
+
+  A  lock mu
+  A  unlock mu
+  A  window
+  B  lock mu
+  B  unlock mu
+  B  window
+  B  lock mu
+  B  unlock mu
+  A  lock mu
+  A  unlock mu
+schedule AABBBBAA -> OVERDRAFT balance=-100 results=true,true

@@ -1,0 +1,533 @@
+{
+  "stand": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i9-13900H",
+    "physical_cores": 14,
+    "logical_cpus": 20,
+    "allowed_cpus": 20,
+    "os": "Fedora Linux 44 (KDE Plasma Desktop Edition)",
+    "kernel": "Linux 7.3.9-200.fc44.x86_64",
+    "compiler": "g++ (GCC) 16.2.1 20261029 (Red Hat 16.2.1-3)",
+    "sanitizer_compiler": "clang version 22.1.8 (Fedora 22.1.8-4.fc44)"
+  },
+  "stress": [
+    {
+      "version": "V1",
+      "window": "none",
+      "repeat": 1,
+      "runs": 10000,
+      "overdrafts": 7302,
+      "percent": 73.02
+    },
+    {
+      "version": "V1",
+      "window": "none",
+      "repeat": 2,
+      "runs": 10000,
+      "overdrafts": 6452,
+      "percent": 64.52
+    },
+    {
+      "version": "V1",
+      "window": "none",
+      "repeat": 3,
+      "runs": 10000,
+      "overdrafts": 7036,
+      "percent": 70.36
+    },
+    {
+      "version": "V1",
+      "window": "yield",
+      "repeat": 1,
+      "runs": 10000,
+      "overdrafts": 9735,
+      "percent": 97.35
+    },
+    {
+      "version": "V1",
+      "window": "yield",
+      "repeat": 2,
+      "runs": 10000,
+      "overdrafts": 9917,
+      "percent": 99.17
+    },
+    {
+      "version": "V1",
+      "window": "yield",
+      "repeat": 3,
+      "runs": 10000,
+      "overdrafts": 9937,
+      "percent": 99.37
+    },
+    {
+      "version": "V2",
+      "window": "none",
+      "repeat": 1,
+      "runs": 10000,
+      "overdrafts": 0,
+      "percent": 0.0
+    },
+    {
+      "version": "V2",
+      "window": "none",
+      "repeat": 2,
+      "runs": 10000,
+      "overdrafts": 0,
+      "percent": 0.0
+    },
+    {
+      "version": "V2",
+      "window": "none",
+      "repeat": 3,
+      "runs": 10000,
+      "overdrafts": 0,
+      "percent": 0.0
+    }
+  ],
+  "random": {
+    "target": "withdraw-v1",
+    "seeds": 1000,
+    "fail": 498,
+    "percent": 49.8,
+    "first_seed": 0,
+    "first_trace": "AABBBBAA",
+    "failure": "OVERDRAFT balance=-100 results=true,true",
+    "replay_success": 10,
+    "replay_total": 10
+  },
+  "dfs": [
+    {
+      "target": "withdraw-v1",
+      "schedules": 6,
+      "fail": 4,
+      "first_trace": "AABBAABB",
+      "failure": "OVERDRAFT balance=-100 results=true,true"
+    },
+    {
+      "target": "withdraw-v2",
+      "schedules": 2,
+      "fail": 0,
+      "first_trace": null,
+      "failure": null
+    },
+    {
+      "target": "withdraw-v0",
+      "schedules": 20,
+      "fail": 18,
+      "first_trace": "AABABB",
+      "failure": "OVERDRAFT balance=-100 results=true,true"
+    },
+    {
+      "target": "transfer",
+      "schedules": 6,
+      "fail": 2,
+      "first_trace": "AB",
+      "failure": "DEADLOCK held={a:A, b:B}"
+    }
+  ],
+  "bounded": [
+    {
+      "target": "withdraw-v1",
+      "bound": 0,
+      "schedules": 2,
+      "fail": 0,
+      "first_trace": null,
+      "failure": null,
+      "preemption_decision": null
+    },
+    {
+      "target": "withdraw-v1",
+      "bound": 1,
+      "schedules": 4,
+      "fail": 2,
+      "first_trace": "AABBBBAA",
+      "failure": "OVERDRAFT balance=-100 results=true,true",
+      "preemption_decision": 3
+    },
+    {
+      "target": "withdraw-v1",
+      "bound": 2,
+      "schedules": 6,
+      "fail": 4,
+      "first_trace": "AABBAABB",
+      "failure": "OVERDRAFT balance=-100 results=true,true",
+      "preemption_decision": null
+    },
+    {
+      "target": "transfer",
+      "bound": 0,
+      "schedules": 2,
+      "fail": 0,
+      "first_trace": null,
+      "failure": null,
+      "preemption_decision": null
+    },
+    {
+      "target": "transfer",
+      "bound": 1,
+      "schedules": 6,
+      "fail": 2,
+      "first_trace": "AB",
+      "failure": "DEADLOCK held={a:A, b:B}",
+      "preemption_decision": 2
+    }
+  ],
+  "collector": [
+    {
+      "target": "collector-nostep3-1x1",
+      "strategy": "dfs",
+      "schedules": 106,
+      "fail": 12,
+      "seconds": 0.01,
+      "first_trace": "ABBBAABAAB",
+      "failure": "LOST 1 record(s): counted 0 of 1"
+    },
+    {
+      "target": "collector-plain-1x1",
+      "strategy": "dfs",
+      "schedules": 29,
+      "fail": 0,
+      "seconds": 0.0,
+      "first_trace": null,
+      "failure": null
+    },
+    {
+      "target": "collector-acqrel-1x1",
+      "strategy": "dfs",
+      "schedules": 636,
+      "fail": 0,
+      "seconds": 0.05,
+      "first_trace": null,
+      "failure": null
+    },
+    {
+      "target": "collector-ok-1x1",
+      "strategy": "dfs",
+      "schedules": 636,
+      "fail": 0,
+      "seconds": 0.05,
+      "first_trace": null,
+      "failure": null
+    }
+  ],
+  "collector_growth": [
+    {
+      "target": "collector-nostep3-1x2",
+      "strategy": "dfs",
+      "schedules": 1666,
+      "fail": 105,
+      "seconds": 0.12,
+      "first_trace": "AAAAAABBBAABAAB",
+      "failure": "LOST 1 record(s): counted 1 of 2"
+    },
+    {
+      "target": "collector-nostep3-1x3",
+      "strategy": "dfs",
+      "schedules": 9931,
+      "fail": 348,
+      "seconds": 0.79,
+      "first_trace": "AAAAAAAAAAABBBAABAAB",
+      "failure": "LOST 1 record(s): counted 2 of 3"
+    },
+    {
+      "target": "collector-nostep3-1x4",
+      "strategy": "dfs",
+      "schedules": 37151,
+      "fail": 816,
+      "seconds": 2.97,
+      "first_trace": "AAAAAAAAAAAAAAAABBBAABAAB",
+      "failure": "LOST 1 record(s): counted 3 of 4"
+    },
+    {
+      "target": "collector-nostep3-2x1",
+      "strategy": "bounded 0",
+      "schedules": 6,
+      "fail": 0,
+      "seconds": 0.0,
+      "first_trace": null,
+      "failure": null
+    },
+    {
+      "target": "collector-nostep3-2x1",
+      "strategy": "bounded 1",
+      "schedules": 102,
+      "fail": 0,
+      "seconds": 0.01,
+      "first_trace": null,
+      "failure": null
+    },
+    {
+      "target": "collector-nostep3-2x1",
+      "strategy": "bounded 2",
+      "schedules": 945,
+      "fail": 10,
+      "seconds": 0.08,
+      "first_trace": "AAAAABCCCCCCCBBBBC",
+      "failure": "LOST 1 record(s): counted 1 of 2"
+    },
+    {
+      "target": "collector-nostep3-2x1",
+      "strategy": "bounded 3",
+      "schedules": 5814,
+      "fail": 108,
+      "seconds": 0.51,
+      "first_trace": "AAAAABCCCCCCCBBBBC",
+      "failure": "LOST 1 record(s): counted 1 of 2"
+    }
+  ],
+  "ministress": [
+    {
+      "mode": "relaxed",
+      "rounds": 2000,
+      "cells": 10000,
+      "label": "mode",
+      "samples": 20000000,
+      "outcomes": {
+        "0,0": 8852337,
+        "0,1": 3194651,
+        "1,0": 7952992,
+        "1,1": 20
+      },
+      "printed_percentages": {
+        "0,0": 44.262,
+        "0,1": 15.973,
+        "1,0": 39.765,
+        "1,1": 0.0
+      },
+      "seconds": 0.218
+    },
+    {
+      "mode": "acqrel",
+      "rounds": 2000,
+      "cells": 10000,
+      "label": "mode",
+      "samples": 20000000,
+      "outcomes": {
+        "0,0": 6132713,
+        "0,1": 5104833,
+        "1,0": 8762420,
+        "1,1": 34
+      },
+      "printed_percentages": {
+        "0,0": 30.664,
+        "0,1": 25.524,
+        "1,0": 43.812,
+        "1,1": 0.0
+      },
+      "seconds": 0.221
+    },
+    {
+      "mode": "seqcst",
+      "rounds": 2000,
+      "cells": 10000,
+      "label": "mode",
+      "samples": 20000000,
+      "outcomes": {
+        "0,0": 0,
+        "0,1": 6530213,
+        "1,0": 8382986,
+        "1,1": 5086801
+      },
+      "printed_percentages": {
+        "0,0": 0.0,
+        "0,1": 32.651,
+        "1,0": 41.915,
+        "1,1": 25.434
+      },
+      "seconds": 0.744
+    },
+    {
+      "mode": "naive",
+      "rounds": 200000,
+      "cells": 1,
+      "label": "mode-run-1",
+      "samples": 200000,
+      "outcomes": {
+        "0,0": 36121,
+        "0,1": 63095,
+        "1,0": 99958,
+        "1,1": 826
+      },
+      "printed_percentages": {
+        "0,0": 18.061,
+        "0,1": 31.547,
+        "1,0": 49.979,
+        "1,1": 0.413
+      },
+      "seconds": 0.116
+    },
+    {
+      "mode": "naive",
+      "rounds": 200000,
+      "cells": 1,
+      "label": "mode-run-2",
+      "samples": 200000,
+      "outcomes": {
+        "0,0": 20869,
+        "0,1": 83198,
+        "1,0": 92072,
+        "1,1": 3861
+      },
+      "printed_percentages": {
+        "0,0": 10.434,
+        "0,1": 41.599,
+        "1,0": 46.036,
+        "1,1": 1.931
+      },
+      "seconds": 0.1
+    },
+    {
+      "mode": "naive",
+      "rounds": 200000,
+      "cells": 1,
+      "label": "mode-run-3",
+      "samples": 200000,
+      "outcomes": {
+        "0,0": 30181,
+        "0,1": 73231,
+        "1,0": 95856,
+        "1,1": 732
+      },
+      "printed_percentages": {
+        "0,0": 15.091,
+        "0,1": 36.615,
+        "1,0": 47.928,
+        "1,1": 0.366
+      },
+      "seconds": 0.109
+    },
+    {
+      "mode": "acqrel",
+      "rounds": 200000,
+      "cells": 100,
+      "label": "batch-small",
+      "samples": 20000000,
+      "outcomes": {
+        "0,0": 6830008,
+        "0,1": 6273559,
+        "1,0": 6895286,
+        "1,1": 1147
+      },
+      "printed_percentages": {
+        "0,0": 34.15,
+        "0,1": 31.368,
+        "1,0": 34.476,
+        "1,1": 0.006
+      },
+      "seconds": 0.377
+    },
+    {
+      "mode": "acqrel",
+      "rounds": 200,
+      "cells": 100000,
+      "label": "batch-large",
+      "samples": 20000000,
+      "outcomes": {
+        "0,0": 859701,
+        "0,1": 7494014,
+        "1,0": 11646282,
+        "1,1": 3
+      },
+      "printed_percentages": {
+        "0,0": 4.299,
+        "0,1": 37.47,
+        "1,0": 58.231,
+        "1,1": 0.0
+      },
+      "seconds": 0.182
+    }
+  ],
+  "validation": [
+    {
+      "kind": "control",
+      "command": "./build/lab2 withdraw-v0 first log",
+      "exit_code": 0,
+      "stderr": "",
+      "tsan_warnings": 0,
+      "stdout": "  A  balance -> 100\n  A  window\n  A  balance -> 100\n  A  balance = 0\n  B  balance -> 0\n  B  window\nschedule AAAB -> ok\n"
+    },
+    {
+      "kind": "control",
+      "command": "./build/lab2 withdraw-v1 first log",
+      "exit_code": 0,
+      "stderr": "",
+      "tsan_warnings": 0,
+      "stdout": "  A  lock mu\n  A  unlock mu\n  A  window\n  A  lock mu\n  A  unlock mu\n  B  lock mu\n  B  unlock mu\n  B  window\nschedule AAAABB -> ok\n"
+    },
+    {
+      "kind": "control",
+      "command": "./build/lab2 transfer first",
+      "exit_code": 0,
+      "stderr": "",
+      "tsan_warnings": 0,
+      "stdout": "schedule AAAABBBB -> ok\n"
+    },
+    {
+      "kind": "control",
+      "command": "./build/lab2 transfer replay AB log",
+      "exit_code": 0,
+      "stderr": "",
+      "tsan_warnings": 0,
+      "stdout": "  A  lock a\n  A  window\n  B  lock b\n  B  window\nschedule AB -> DEADLOCK held={a:A, b:B}\n"
+    },
+    {
+      "kind": "tsan",
+      "command": "./build/lab2_tsan withdraw-v1 first log",
+      "exit_code": 0,
+      "stderr": "",
+      "tsan_warnings": 0,
+      "stdout": "  A  lock mu\n  A  unlock mu\n  A  window\n  A  lock mu\n  A  unlock mu\n  B  lock mu\n  B  unlock mu\n  B  window\nschedule AAAABB -> ok\n"
+    },
+    {
+      "kind": "tsan",
+      "command": "./build/lab2_tsan transfer first",
+      "exit_code": 0,
+      "stderr": "",
+      "tsan_warnings": 0,
+      "stdout": "schedule AAAABBBB -> ok\n"
+    },
+    {
+      "kind": "tsan",
+      "command": "./build/lab2_tsan transfer replay AB log",
+      "exit_code": 0,
+      "stderr": "",
+      "tsan_warnings": 0,
+      "stdout": "  A  lock a\n  A  window\n  B  lock b\n  B  window\nschedule AB -> DEADLOCK held={a:A, b:B}\n"
+    },
+    {
+      "kind": "tsan",
+      "command": "./build/lab2_tsan withdraw-v1 dfs",
+      "exit_code": 0,
+      "stderr": "",
+      "tsan_warnings": 0,
+      "stdout": "explored 6 schedules, 4 fail  (0.00 s)\nfirst failing: AABBAABB -> OVERDRAFT balance=-100 results=true,true\n"
+    },
+    {
+      "kind": "tsan",
+      "command": "./build/lab2_tsan withdraw-v2 dfs",
+      "exit_code": 0,
+      "stderr": "",
+      "tsan_warnings": 0,
+      "stdout": "explored 2 schedules, 0 fail  (0.00 s)\n"
+    },
+    {
+      "kind": "tsan",
+      "command": "./build/lab2_tsan withdraw-v0 dfs",
+      "exit_code": 0,
+      "stderr": "",
+      "tsan_warnings": 0,
+      "stdout": "explored 20 schedules, 18 fail  (0.01 s)\nfirst failing: AABABB -> OVERDRAFT balance=-100 results=true,true\n"
+    },
+    {
+      "kind": "tsan",
+      "command": "./build/lab2_tsan transfer dfs",
+      "exit_code": 0,
+      "stderr": "",
+      "tsan_warnings": 0,
+      "stdout": "explored 6 schedules, 2 fail  (0.00 s)\nfirst failing: AB -> DEADLOCK held={a:A, b:B}\n"
+    }
+  ],
+  "report_tools": {
+    "python": "3.14.11",
+    "matplotlib": "3.11.2"
+  }
+}

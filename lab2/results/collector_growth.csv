@@ -1,0 +1,8 @@
+target,strategy,schedules,fail,seconds,first_trace
+collector-nostep3-1x2,dfs,1666,105,0.12,AAAAAABBBAABAAB
+collector-nostep3-1x3,dfs,9931,348,0.79,AAAAAAAAAAABBBAABAAB
+collector-nostep3-1x4,dfs,37151,816,2.97,AAAAAAAAAAAAAAAABBBAABAAB
+collector-nostep3-2x1,bounded 0,6,0,0.0,
+collector-nostep3-2x1,bounded 1,102,0,0.01,
+collector-nostep3-2x1,bounded 2,945,10,0.08,AAAAABCCCCCCCBBBBC
+collector-nostep3-2x1,bounded 3,5814,108,0.51,AAAAABCCCCCCCBBBBC

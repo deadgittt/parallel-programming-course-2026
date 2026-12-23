@@ -1,0 +1,14 @@
+explored 106 schedules, 12 fail  (0.01 s)
+first failing: ABBBAABAAB -> LOST 1 record(s): counted 0 of 1
+
+  A  active -> 0
+  B  active -> 0
+  B  active = 1
+  B  await done
+  A  inside[W1] = 0
+  A  cnt[W1][0] -> 0
+  B  cnt[W1][0] -> 0
+  A  cnt[W1][0] = 1
+  A  inside[W1] = -1
+  B  cnt[W1][0] = 0
+schedule ABBBAABAAB -> LOST 1 record(s): counted 0 of 1

@@ -1,0 +1,37 @@
+withdraw-v1 bounded 0
+explored 2 schedules, 0 fail  (0.00 s)
+
+withdraw-v1 bounded 1
+explored 4 schedules, 2 fail  (0.00 s)
+first failing: AABBBBAA -> OVERDRAFT balance=-100 results=true,true
+
+withdraw-v1 replay AABBBBAA log
+  A  lock mu
+  A  unlock mu
+  A  window
+  B  lock mu
+  B  unlock mu
+  B  window
+  B  lock mu
+  B  unlock mu
+  A  lock mu
+  A  unlock mu
+schedule AABBBBAA -> OVERDRAFT balance=-100 results=true,true
+
+withdraw-v1 bounded 2
+explored 6 schedules, 4 fail  (0.00 s)
+first failing: AABBAABB -> OVERDRAFT balance=-100 results=true,true
+
+transfer bounded 0
+explored 2 schedules, 0 fail  (0.00 s)
+
+transfer bounded 1
+explored 6 schedules, 2 fail  (0.00 s)
+first failing: AB -> DEADLOCK held={a:A, b:B}
+
+transfer replay AB log
+  A  lock a
+  A  window
+  B  lock b
+  B  window
+schedule AB -> DEADLOCK held={a:A, b:B}

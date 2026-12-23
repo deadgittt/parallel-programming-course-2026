@@ -1,0 +1,5 @@
+target,schedules,fail,first_trace,failure
+withdraw-v1,6,4,AABBAABB,"OVERDRAFT balance=-100 results=true,true"
+withdraw-v2,2,0,,
+withdraw-v0,20,18,AABABB,"OVERDRAFT balance=-100 results=true,true"
+transfer,6,2,AB,"DEADLOCK held={a:A, b:B}"
