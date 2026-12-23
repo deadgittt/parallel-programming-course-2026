@@ -1,0 +1,5 @@
+target,schedules,fail,first_trace,failure,seconds
+collector-nostep3-1x1,106,12,ABBBAABAAB,LOST 1 record(s): counted 0 of 1,0.01
+collector-plain-1x1,29,0,,,0.0
+collector-acqrel-1x1,636,0,,,0.05
+collector-ok-1x1,636,0,,,0.05

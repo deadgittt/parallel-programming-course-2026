@@ -1,0 +1,2 @@
+target,seeds,fail,percent,first_seed,first_trace,failure,replay_success,replay_total
+withdraw-v1,1000,498,49.8,0,AABBBBAA,"OVERDRAFT balance=-100 results=true,true",10,10

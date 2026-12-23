@@ -1,0 +1,16 @@
+TSan: withdraw-v1 dfs; exit=0
+explored 6 schedules, 4 fail  (0.01 s)
+first failing: AABBAABB -> OVERDRAFT balance=-100 results=true,true
+
+TSan: withdraw-v2 dfs; exit=0
+explored 2 schedules, 0 fail  (0.00 s)
+
+TSan: withdraw-v0 dfs; exit=0
+explored 20 schedules, 18 fail  (0.02 s)
+first failing: AABABB -> OVERDRAFT balance=-100 results=true,true
+
+TSan: transfer dfs; exit=0
+explored 6 schedules, 2 fail  (0.01 s)
+first failing: AB -> DEADLOCK held={a:A, b:B}
+
+stage 4 TSan: 0 warnings

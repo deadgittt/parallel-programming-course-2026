@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-12-22T07:33:10.357495+00:00",
+  "source_commit": "8d6913135f3e868ee819353a6c7c58dcfc33082b",
+  "source_branch": "gyi/lab2-dev",
+  "environment": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i9-13900H",
+    "physical_cores": 14,
+    "logical_cpus": 20,
+    "allowed_cpus": 20,
+    "os": "Fedora Linux 44 (KDE Plasma Desktop Edition)",
+    "kernel": "Linux 7.3.9-200.fc44.x86_64",
+    "compiler": "g++ (GCC) 16.2.1 20261029 (Red Hat 16.2.1-3)",
+    "sanitizer_compiler": "clang version 22.1.8 (Fedora 22.1.8-4.fc44)"
+  },
+  "report_tools": {
+    "python": "3.14.11",
+    "matplotlib": "3.11.2"
+  },
+  "provenance": "Stage 0 was measured for this report; stages 3–7 were imported from captured session logs. Source checksums describe the final snapshot used for control and TSan validation, not retrospective snapshots of every earlier measurement.",
+  "source_files": {
+    "lab2/student-cpp/extra/ministress.cpp": "a3bdf51489a2f2f438d17cb25f121d27867d6f6fe54f3b9c95f722a1ddc27f4f",
+    "lab2/student-cpp/extra/stress.cpp": "49878a916e874675fd0fa22bb435a52dd8cf6316ade6f54005a28eafdd16b261",
+    "lab2/student-cpp/src/main.cpp": "4bbf5c0bcef98be0c03248a63d06b9a4a305521c99e64472bfe6b246ca5086ee",
+    "lab2/student-cpp/src/sched_mutex.hpp": "0ddd7f0ebe6182fc40b664784fa828ccd29fbc15551386588f2b29763208ae20",
+    "lab2/student-cpp/src/scheduler.cpp": "c9c791fb6843f1649dd46cf24f7556acd4834303fb58954448030b48131d4cb9",
+    "lab2/student-cpp/src/scheduler.hpp": "1d1dc7e72d45ce45240b67082a5b33e6fbbb0d43569f9f018a41e75970f83a6a",
+    "lab2/student-cpp/src/shared.hpp": "72351807bca71b6e712b431a67b5db11df3c70c85023ba0a341da8cf8c6ba698",
+    "lab2/student-cpp/src/strategies.hpp": "2c8acfd1324a259042472345e787c58f94fd3ece3312920d7a94e681f80bbdf8",
+    "lab2/student-cpp/src/strategy.hpp": "469527fa9d033267d31f9b6c8c8713b0582418533b81b94a9b56d4d974159a17",
+    "lab2/student-cpp/src/targets.hpp": "46751c9d93dba338b7ecb12183f7243b237d04e5566d542b03d9a35246beaed1"
+  },
+  "report_files": {
+    "lab2/README.md": "b89d360acb6a55d6b8038b13b46e1ee947ce4160efcc869f589510167f6b8048",
+    "lab2/plot_results.py": "fba013224af6dd99d0daa6694d750f9438d216e0e3f461dbc375b6890b7e7be9"
+  },
+  "artifacts": {
+    "README.md": {
+      "sha256": "edf0436408ce2a290400f3730133419f28c8b744c3f42dd0ddc7286d38743541",
+      "bytes": 3958
+    },
+    "bounded.csv": {
+      "sha256": "039dcf6d142b9b2a00d27598ef44065390de49fa07f5717f9a99833bfe77b597",
+      "bytes": 303
+    },
+    "collector.csv": {
+      "sha256": "4c8027373e51c7594224b3f6399bfeda3a5aa52a45547c2725c595b2d7e56cd3",
+      "bytes": 228
+    },
+    "collector_growth.csv": {
+      "sha256": "b7982fbe5170b47f69a1969c906b947d5a38895f440e8b3b797f424d1369df5a",
+      "bytes": 456
+    },
+    "data.json": {
+      "sha256": "157140cfaa4126efda16320188307dc839d513503cba6579bc4c6eb166e7be96",
+      "bytes": 12432
+    },
+    "dfs.csv": {
+      "sha256": "f15a39b665f60c494c21cd127ed649387de4b5a1507e1a63aed3482a70e7c6c5",
+      "bytes": 244
+    },
+    "ministress.csv": {
+      "sha256": "d30961968b83b2f1e58921d8ddfb4a996ca998efb81c4ba6218b886c556762f0",
+      "bytes": 632
+    },
+    "plots/bounded.png": {
+      "sha256": "a2e70d01b48c06b2df3f03dfc678fd0b179e97cfb8222b62766fd78638c8ecd1",
+      "bytes": 73368
+    },
+    "plots/bounded.svg": {
+      "sha256": "5de195623332902d4d049c144b42ab9c61cb4847a99248ecce9b5ab858202ccd",
+      "bytes": 23132
+    },
+    "plots/collector_growth.png": {
+      "sha256": "f76691e6dde02120997295ed1d33e8d7bc6cec194d1c405e9b27c96b0d561c7b",
+      "bytes": 120170
+    },
+    "plots/collector_growth.svg": {
+      "sha256": "153e99a06edb43665b2c5563414666d20ee1d0028e8cabb6e9fa24b7af977a44",
+      "bytes": 43242
+    },
+    "plots/store_buffering_batches.png": {
+      "sha256": "c2ca22cc1a294905f69c88ca5c8b632233a300fb69d969d6420e23327f2ce3e7",
+      "bytes": 51264
+    },
+    "plots/store_buffering_batches.svg": {
+      "sha256": "31fa4e92df4df2c669ffd24e23a0e0b63f3e66c835a1fa03258bc2a0bd2552c3",
+      "bytes": 10013
+    },
+    "plots/stress.png": {
+      "sha256": "c5bb232d949a9ab80df5015160c73f26cfbd6b7861977f025793c234051ac9f2",
+      "bytes": 44321
+    },
+    "plots/stress.svg": {
+      "sha256": "9a02d37063de0bcb1acb06932d87e0175f47b8c0abb63ebf226663a22dfc6146",
+      "bytes": 11468
+    },
+    "random.csv": {
+      "sha256": "f19b04b6cd0436cdc96d0f9a3b67a6d9c1163e9d8c0134d957caaa70be47b8e1",
+      "bytes": 173
+    },
+    "raw/stage0-stress.log": {
+      "sha256": "28be80baffcd74cbed2d478d0f10f49603b9b9f54728ac45846b6e11344cffc5",
+      "bytes": 884
+    },
+    "raw/stage3-random.log": {
+      "sha256": "b85be748f97f6d2f64cc056ac83dea3edbc8e5c1fa4bf4856e210b53013b6d50",
+      "bytes": 347
+    },
+    "raw/stage4-dfs.log": {
+      "sha256": "5f1a4712a327e3a6d9944a9a759df21699873cef49bf70a3e36c8e46a306e226",
+      "bytes": 975
+    },
+    "raw/stage4-tsan.log": {
+      "sha256": "22807a02cba3901cf1daf4b5f3b7979ed725a26df9e0df59d892f85c2c54253c",
+      "bytes": 484
+    },
+    "raw/stage5-bounded.log": {
+      "sha256": "a26c52106d0bba77623e75e526e1bed6239d6c2169b0a7ddb45612e2bfafe480",
+      "bytes": 828
+    },
+    "raw/stage5-tsan.log": {
+      "sha256": "c7240360610dd269198c85af743c13ffeb29364c127f40947e87e09ce654e5de",
+      "bytes": 581
+    },
+    "raw/stage6-checkpoint.log": {
+      "sha256": "fd576ec2dde9470e330590de990fa9e0156cc30beec9acfe6758172c3ce09ad3",
+      "bytes": 42
+    },
+    "raw/stage6-first-failure.log": {
+      "sha256": "3595fe2056a9ea9fdc30ae082925a43145b86e1fd3c9620af1e4fe083b94c9d4",
+      "bytes": 350
+    },
+    "raw/stage6-matrix.log": {
+      "sha256": "af6812f3ea976dbd8dfc747e6ce8dba2cbff247a89d503a921d7d8ce37d0708c",
+      "bytes": 1062
+    },
+    "raw/stage6-tsan.log": {
+      "sha256": "11c09bd17495e9cd5738985bed1ed348a709a6322a77df2b7b94ac1d7f9ec122",
+      "bytes": 59
+    },
+    "raw/stage7-ministress.log": {
+      "sha256": "f358e2976976d5698f277f24388215b2d04d2810f4ccf76d3c7927eaa92674d3",
+      "bytes": 1711
+    },
+    "raw/validation.log": {
+      "sha256": "55aed9b000b20cbb953bbba964c7cfc53a4f2330ddd27fa213b977ec5e8d62a8",
+      "bytes": 1409
+    },
+    "stress.csv": {
+      "sha256": "30f67abb686d8dada47b4c52681ed535fac04967023fafcbd7b7b46d6f4943df",
+      "bytes": 287
+    },
+    "validation.json": {
+      "sha256": "0e878c68655d15279b2952f34c89fea757b08d3c9025453785e0c40924b263de",
+      "bytes": 508
+    }
+  },
+  "validation": {
+    "assignment_prefix_preserved": true,
+    "program_sources_unchanged": true,
+    "required_table_rows": 30,
+    "csv_rows": {
+      "bounded.csv": 5,
+      "collector.csv": 4,
+      "collector_growth.csv": 7,
+      "dfs.csv": 4,
+      "ministress.csv": 8,
+      "random.csv": 1,
+      "stress.csv": 9
+    },
+    "local_links_checked": 42,
+    "plots": {
+      "png": 4,
+      "svg": 4,
+      "visually_reviewed": true
+    },
+    "control_commands": 4,
+    "tsan_commands": 7,
+    "tsan_warnings": 0,
+    "collector_2x1_full_dfs_executed": false
+  }
+}
